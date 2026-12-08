@@ -346,16 +346,18 @@ class Deployer
 
             $localPaths = array_unique($localPaths);
 
-            foreach ($localPaths as $path) {
-                upload(
-                    $path,
-                    '{{release_path}}/',
-                    [
-                        'options' => ['--recursive', '--relative'],
-                        'progress_bar' => false,
-                    ],
-                );
+            if ([] === $localPaths) {
+                return;
             }
+
+            upload(
+                $localPaths,
+                '{{release_path}}/',
+                [
+                    'options' => ['--recursive', '--relative'],
+                    'progress_bar' => false,
+                ],
+            );
         };
     }
 
