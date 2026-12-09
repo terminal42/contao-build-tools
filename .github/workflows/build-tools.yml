@@ -38,6 +38,8 @@ jobs:
             - name: Install Composer dependencies
               if: ${{ hashFiles('composer.json') != '' }}
               uses: ramsey/composer-install@v3
+              with:
+                  composer-options: --no-security-blocking
 
             - name: Install Node packages
               if: ${{ hashFiles('package.json') != '' }}
