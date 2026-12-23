@@ -8,13 +8,16 @@ use Contao\CoreBundle\Twig\Slots\SlotTokenParser;
 use TwigCsFixer\Config\Config;
 use TwigCsFixer\Rules\Node\ForbiddenFunctionRule;
 
-@include_once __DIR__.'/../../../../contao/core-bundle/src/Twig/Defer/DeferredBlockReferenceNode.php';
-@include_once __DIR__.'/../../../../contao/core-bundle/src/Twig/Defer/DeferTokenParser.php';
-@include_once __DIR__.'/../../../../contao/core-bundle/src/Twig/ResponseContext/AddNode.php';
-@include_once __DIR__.'/../../../../contao/core-bundle/src/Twig/ResponseContext/AddTokenParser.php';
-@include_once __DIR__.'/../../../../contao/core-bundle/src/Twig/ResponseContext/DocumentLocation.php';
-@include_once __DIR__.'/../../../../contao/core-bundle/src/Twig/Slots/SlotNode.php';
-@include_once __DIR__.'/../../../../contao/core-bundle/src/Twig/Slots/SlotTokenParser.php';
+// Load project classes so Twig's constant() checks can resolve them.
+$projectAutoload = __DIR__.'/../../../../autoload.php';
+
+if (!is_file($projectAutoload)) {
+    $projectAutoload = getcwd().'/vendor/autoload.php';
+}
+
+if (is_file($projectAutoload)) {
+    require_once $projectAutoload;
+}
 
 /** @var Config $config */
 $config = require __DIR__.'/../code-quality-tools/vendor/terminal42/code-quality-tools/tools/twig-cs-fixer/config.php';
